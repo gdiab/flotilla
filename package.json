@@ -1,0 +1,15 @@
+{
+  "name": "flotilla",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "A fleet of agents working on campaigns: roles, phases, gates and a ledger. Core is plain markdown; adapters bind it to a harness and a ledger store.",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "test": "node --test 'adapters/**/test/*.test.mjs' 'core/test/*.test.mjs' 'test/*.test.mjs'",
+    "check:core": "node core/test/no-specifics.mjs",
+    "check:repo": "node test/no-specifics.mjs",
+    "check": "npm run check:core && npm run check:repo && npm test"
+  }
+}

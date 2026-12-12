@@ -1,0 +1,149 @@
+{
+  "appendCommitMessageToRunName": true,
+  "buildNumber": "2026.01.15.1",
+  "buildNumberRevision": 1,
+  "controller": null,
+  "definition": {
+    "createdDate": null,
+    "drafts": [],
+    "id": 7,
+    "name": "Example API CI",
+    "path": "\\Pipelines",
+    "project": {
+      "abbreviation": null,
+      "defaultTeamImageUrl": null,
+      "description": "Git",
+      "id": "000000a0-0000-4000-8000-0000000000a0",
+      "lastUpdateTime": "2026-01-15T10:00:00.000Z",
+      "name": "example-project",
+      "revision": 1,
+      "state": "wellFormed",
+      "url": "https://example-org.visualstudio.com/_apis/projects/000000a0-0000-4000-8000-0000000000a0",
+      "visibility": "private"
+    },
+    "queueStatus": "enabled",
+    "revision": 1,
+    "type": "build",
+    "uri": "vstfs:///Build/Definition/7",
+    "url": "https://example-org.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/build/Definitions/7?revision=1"
+  },
+  "deleted": null,
+  "deletedBy": null,
+  "deletedDate": null,
+  "deletedReason": null,
+  "demands": null,
+  "finishTime": "2026-01-15T10:00:30.000000+00:00",
+  "id": 101,
+  "keepForever": true,
+  "lastChangedBy": {
+    "descriptor": "redacted",
+    "directoryAlias": null,
+    "displayName": "redacted",
+    "id": "0000000d-0000-8888-8000-000000000000",
+    "imageUrl": "redacted",
+    "inactive": null,
+    "isAadIdentity": null,
+    "isContainer": null,
+    "isDeletedInOrigin": null,
+    "profileUrl": null,
+    "uniqueName": "redacted",
+    "url": "https://example.vssps.visualstudio.com/A00000000-0000-4000-8000-000000000000/_apis/Identities/0000000d-0000-8888-8000-000000000000"
+  },
+  "lastChangedDate": "2026-01-15T10:01:30.000000+00:00",
+  "logs": {
+    "id": 0,
+    "type": "Container",
+    "url": "https://example-org.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/build/builds/101/logs"
+  },
+  "orchestrationPlan": {
+    "orchestrationType": null,
+    "planId": "000000a1-0000-4000-8000-0000000000a1"
+  },
+  "parameters": null,
+  "plans": [
+    {
+      "orchestrationType": null,
+      "planId": "000000a1-0000-4000-8000-0000000000a1"
+    }
+  ],
+  "priority": "normal",
+  "project": {
+    "abbreviation": null,
+    "defaultTeamImageUrl": null,
+    "description": "Git",
+    "id": "000000a0-0000-4000-8000-0000000000a0",
+    "lastUpdateTime": "2026-01-15T10:00:00.000Z",
+    "name": "example-project",
+    "revision": 1,
+    "state": "wellFormed",
+    "url": "https://example-org.visualstudio.com/_apis/projects/000000a0-0000-4000-8000-0000000000a0",
+    "visibility": "private"
+  },
+  "properties": {},
+  "quality": null,
+  "queue": {
+    "id": 16,
+    "name": "Azure Pipelines",
+    "pool": {
+      "id": 10,
+      "isHosted": true,
+      "name": "Azure Pipelines"
+    },
+    "url": null
+  },
+  "queueOptions": null,
+  "queuePosition": null,
+  "queueTime": "2026-01-15T10:00:10.000000+00:00",
+  "reason": "batchedCI",
+  "repository": {
+    "checkoutSubmodules": false,
+    "clean": null,
+    "defaultBranch": null,
+    "id": "000000a2-0000-4000-8000-0000000000a2",
+    "name": "example-repo",
+    "properties": null,
+    "rootFolder": null,
+    "type": "TfsGit",
+    "url": "https://example-org.visualstudio.com/example-project/_git/example-repo"
+  },
+  "requestedBy": {
+    "descriptor": "redacted",
+    "directoryAlias": null,
+    "displayName": "redacted",
+    "id": "00000002-0000-8888-8000-000000000000",
+    "imageUrl": "redacted",
+    "inactive": null,
+    "isAadIdentity": null,
+    "isContainer": null,
+    "isDeletedInOrigin": null,
+    "profileUrl": null,
+    "uniqueName": "redacted",
+    "url": "https://example.vssps.visualstudio.com/A00000000-0000-4000-8000-000000000000/_apis/Identities/00000002-0000-8888-8000-000000000000"
+  },
+  "requestedFor": {
+    "descriptor": "redacted",
+    "directoryAlias": null,
+    "displayName": "redacted",
+    "id": "000000a3-0000-4000-8000-0000000000a3",
+    "imageUrl": "redacted",
+    "inactive": null,
+    "isAadIdentity": null,
+    "isContainer": null,
+    "isDeletedInOrigin": null,
+    "profileUrl": null,
+    "uniqueName": "redacted",
+    "url": "https://example.vssps.visualstudio.com/A00000000-0000-4000-8000-000000000000/_apis/Identities/000000a3-0000-4000-8000-0000000000a3"
+  },
+  "result": "succeeded",
+  "retainedByRelease": true,
+  "sourceBranch": "refs/heads/feature/example",
+  "sourceVersion": "0123456789abcdef0123456789abcdef01234567",
+  "startTime": "2026-01-15T10:00:20.000000+00:00",
+  "status": "completed",
+  "tags": [],
+  "triggerInfo": {},
+  "triggeredByBuild": null,
+  "uri": "vstfs:///Build/Build/101",
+  "url": "https://example-org.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/build/Builds/101",
+  "validationResults": []
+}

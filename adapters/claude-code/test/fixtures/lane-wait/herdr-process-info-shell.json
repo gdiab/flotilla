@@ -1,0 +1,23 @@
+{
+  "id": "cli:pane:process_info",
+  "result": {
+    "process_info": {
+      "foreground_process_group_id": 1201,
+      "foreground_processes": [
+        {
+          "argv": [
+            "-zsh"
+          ],
+          "argv0": "zsh",
+          "cmdline": "-zsh",
+          "cwd": "/private/tmp",
+          "name": "zsh",
+          "pid": 1201
+        }
+      ],
+      "pane_id": "w1:p2C",
+      "shell_pid": 1201
+    },
+    "type": "pane_process_info"
+  }
+}

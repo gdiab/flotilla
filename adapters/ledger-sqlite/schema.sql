@@ -1,0 +1,36 @@
+CREATE TABLE IF NOT EXISTS items (
+  id TEXT PRIMARY KEY, idem TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL, campaign TEXT, target TEXT, phase TEXT,
+  requires_review INTEGER NOT NULL DEFAULT 0, exit_gates TEXT,
+  discovered_from TEXT, proposed INTEGER NOT NULL DEFAULT 0,
+  by_id TEXT NOT NULL, by_kind TEXT NOT NULL, at TEXT NOT NULL,
+  seq INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS deps (
+  id TEXT PRIMARY KEY, idem TEXT NOT NULL UNIQUE,
+  item TEXT NOT NULL, blocked_by TEXT NOT NULL,
+  by_id TEXT NOT NULL, by_kind TEXT NOT NULL, at TEXT NOT NULL,
+  seq INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS claims (
+  id TEXT PRIMARY KEY, idem TEXT NOT NULL UNIQUE,
+  item TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT,
+  agent TEXT, session TEXT, worktree TEXT, lease_until TEXT,
+  by_id TEXT NOT NULL, by_kind TEXT NOT NULL, at TEXT NOT NULL,
+  seq INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS attests (
+  id TEXT PRIMARY KEY, idem TEXT NOT NULL UNIQUE,
+  item TEXT NOT NULL, kind TEXT NOT NULL, body TEXT NOT NULL,
+  evidence TEXT NOT NULL, stale_claim INTEGER NOT NULL DEFAULT 0,
+  by_id TEXT NOT NULL, by_kind TEXT NOT NULL, at TEXT NOT NULL,
+  seq INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS gates (
+  id TEXT PRIMARY KEY, idem TEXT NOT NULL UNIQUE,
+  item TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT,
+  gate_kind TEXT, question TEXT, decision TEXT, quoted_approval TEXT,
+  by_id TEXT NOT NULL, by_kind TEXT NOT NULL, at TEXT NOT NULL,
+  seq INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, n INTEGER NOT NULL);

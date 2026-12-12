@@ -1,0 +1,19 @@
+{
+  "id": "cli:pane:wait-output",
+  "result": {
+    "matched_line": "$ echo 'Resume this session with: claude --resume x'",
+    "pane_id": "w1:p2C",
+    "read": {
+      "format": "text",
+      "pane_id": "w1:p2C",
+      "revision": 0,
+      "source": "recent_unwrapped",
+      "tab_id": "w1:t1",
+      "text": "$ echo 'Resume this session with: claude --resume x'\nResume this session with: claude --resume x\n$ ",
+      "truncated": false,
+      "workspace_id": "w1"
+    },
+    "revision": 0,
+    "type": "output_matched"
+  }
+}

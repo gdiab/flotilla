@@ -1,0 +1,32 @@
+{
+  "id": "cli:pane:get",
+  "result": {
+    "pane": {
+      "agent": "claude",
+      "agent_session": {
+        "agent": "claude",
+        "kind": "id",
+        "source": "herdr:claude",
+        "value": "55555555-5555-4555-8555-555555555555"
+      },
+      "agent_status": "working",
+      "cwd": "/home/user/work/flotilla",
+      "focused": false,
+      "foreground_cwd": "/home/user/work/flotilla",
+      "label": "lane-x (w1:p2A)",
+      "pane_id": "w1:p2A",
+      "revision": 3,
+      "scroll": {
+        "max_offset_from_bottom": 0,
+        "offset_from_bottom": 0,
+        "viewport_rows": 40
+      },
+      "tab_id": "w1:t1",
+      "terminal_id": "term_000000000000001",
+      "terminal_title": "◐ lane-x",
+      "terminal_title_stripped": "lane-x",
+      "workspace_id": "w1"
+    },
+    "type": "pane_info"
+  }
+}

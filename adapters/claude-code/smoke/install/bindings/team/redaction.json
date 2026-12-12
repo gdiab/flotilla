@@ -1,0 +1,8 @@
+[
+  { "name": "sb-endpoint", "regex": "Endpoint=sb://([^;\\s\"']+)", "flags": "g" },
+  { "name": "sb-key", "regex": "SharedAccessKey(?:=|%3D)([A-Za-z0-9+/=%]+)", "flags": "g" },
+  { "name": "storage-key", "regex": "AccountKey=([A-Za-z0-9+/=]+)", "flags": "g" },
+  { "name": "jwt", "regex": "\\b(eyJ[A-Za-z0-9_-]{5,}\\.[A-Za-z0-9_-]{5,}\\.[A-Za-z0-9_-]{5,})\\b", "flags": "g" },
+  { "name": "url-key", "regex": "[?&](?:key|api[_-]?key|token|sig|code)=([^&\\s\"']+)", "flags": "gi" },
+  { "name": "sql-password", "regex": "(?:Password|Pwd)=([^;\\s\"']+)", "flags": "gi" }
+]

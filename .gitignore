@@ -1,0 +1,8 @@
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+node_modules/
+scratch/
+adapters/claude-code/smoke/workspace/evidence/
+adapters/claude-code/smoke/install/campaigns/*/*/evidence/

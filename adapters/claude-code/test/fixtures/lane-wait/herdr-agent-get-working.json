@@ -1,0 +1,28 @@
+{
+  "id": "cli:agent:get",
+  "result": {
+    "agent": {
+      "agent": "claude",
+      "agent_session": {
+        "agent": "claude",
+        "kind": "id",
+        "source": "herdr:claude",
+        "value": "55555555-5555-4555-8555-555555555555"
+      },
+      "agent_status": "working",
+      "cwd": "/home/user/work/flotilla",
+      "focused": false,
+      "foreground_cwd": "/home/user/work/flotilla",
+      "name": "lane-x",
+      "pane_id": "w1:p2A",
+      "revision": 3,
+      "state_change_seq": 101,
+      "tab_id": "w1:t1",
+      "terminal_id": "term_000000000000001",
+      "terminal_title": "◐ lane-x",
+      "terminal_title_stripped": "lane-x",
+      "workspace_id": "w1"
+    },
+    "type": "agent_info"
+  }
+}

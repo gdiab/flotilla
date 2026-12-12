@@ -1,0 +1,27 @@
+{
+  "id": "cli:agent:wait",
+  "result": {
+    "agent": {
+      "agent": "claude",
+      "agent_session": {
+        "agent": "claude",
+        "kind": "id",
+        "source": "herdr:claude",
+        "value": "33333333-3333-4333-8333-333333333333"
+      },
+      "agent_status": "idle",
+      "cwd": "/home/user/work",
+      "focused": false,
+      "foreground_cwd": "/home/user/work",
+      "pane_id": "w1:p2B",
+      "revision": 4,
+      "state_change_seq": 102,
+      "tab_id": "w1:t2",
+      "terminal_id": "term_000000000000002",
+      "terminal_title": "✳ docs reader",
+      "terminal_title_stripped": "docs reader",
+      "workspace_id": "w1"
+    },
+    "type": "agent_info"
+  }
+}

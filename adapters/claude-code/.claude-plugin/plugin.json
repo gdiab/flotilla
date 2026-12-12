@@ -1,0 +1,5 @@
+{
+  "name": "flotilla",
+  "version": "0.1.0",
+  "description": "Run campaigns with the flotilla core: one skill for the orchestrator loop, one command for the gate inbox, seven role agents."
+}

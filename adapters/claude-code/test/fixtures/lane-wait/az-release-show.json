@@ -1,0 +1,612 @@
+{
+  "artifacts": [
+    {
+      "alias": "_Example API CI",
+      "definitionReference": {
+        "IsMultiDefinitionType": {
+          "id": "False",
+          "name": "False"
+        },
+        "IsXamlBuildArtifactType": {
+          "id": "False",
+          "name": null
+        },
+        "artifactSourceDefinitionUrl": {
+          "id": "https://example-org.visualstudio.com/_permalink/_build/index?collectionId=000000a4-0000-4000-8000-0000000000a4&projectId=000000a0-0000-4000-8000-0000000000a0&definitionId=7",
+          "name": ""
+        },
+        "artifactSourceVersionUrl": {
+          "id": "https://example-org.visualstudio.com/_permalink/_build/index?collectionId=000000a4-0000-4000-8000-0000000000a4&projectId=000000a0-0000-4000-8000-0000000000a0&buildId=101",
+          "name": ""
+        },
+        "branch": {
+          "id": "refs/heads/feature/example",
+          "name": "refs/heads/feature/example"
+        },
+        "buildUri": {
+          "id": "vstfs:///Build/Build/101",
+          "name": null
+        },
+        "definition": {
+          "id": "7",
+          "name": "Example API CI"
+        },
+        "definitions": {
+          "id": "",
+          "name": ""
+        },
+        "project": {
+          "id": "000000a0-0000-4000-8000-0000000000a0",
+          "name": "example-project"
+        },
+        "repository": {
+          "id": "000000a2-0000-4000-8000-0000000000a2",
+          "name": "example-repo"
+        },
+        "repository.provider": {
+          "id": "TfsGit",
+          "name": null
+        },
+        "requestedFor": {
+          "id": "redacted",
+          "name": null
+        },
+        "requestedForId": {
+          "id": "000000a3-0000-4000-8000-0000000000a3",
+          "name": null
+        },
+        "sourceVersion": {
+          "id": "0123456789abcdef0123456789abcdef01234567",
+          "name": null
+        },
+        "version": {
+          "id": "101",
+          "name": "2026.01.15.1"
+        }
+      },
+      "isPrimary": true,
+      "isRetained": true,
+      "sourceId": "000000a0-0000-4000-8000-0000000000a0:7",
+      "type": "Build"
+    }
+  ],
+  "comment": null,
+  "createdBy": {
+    "descriptor": "redacted",
+    "directoryAlias": null,
+    "displayName": "redacted",
+    "id": "000000a3-0000-4000-8000-0000000000a3",
+    "imageUrl": "redacted",
+    "inactive": null,
+    "isAadIdentity": null,
+    "isContainer": null,
+    "isDeletedInOrigin": null,
+    "profileUrl": null,
+    "uniqueName": "redacted",
+    "url": "https://example.vssps.visualstudio.com/A00000000-0000-4000-8000-000000000000/_apis/Identities/000000a3-0000-4000-8000-0000000000a3"
+  },
+  "createdFor": {
+    "_links": {
+      "avatar": {
+        "href": "redacted"
+      }
+    },
+    "descriptor": "redacted",
+    "displayName": "redacted",
+    "id": "000000a3-0000-4000-8000-0000000000a3",
+    "imageUrl": "redacted",
+    "uniqueName": "redacted",
+    "url": "https://example.vssps.visualstudio.com/A00000000-0000-4000-8000-000000000000/_apis/Identities/000000a3-0000-4000-8000-0000000000a3"
+  },
+  "createdOn": "2026-01-15T10:00:40.000000+00:00",
+  "definitionSnapshotRevision": 1,
+  "description": "redeploy of build 101",
+  "environments": [
+    {
+      "conditions": [
+        {
+          "conditionType": "event",
+          "name": "ReleaseStarted",
+          "result": true,
+          "value": ""
+        }
+      ],
+      "createdOn": "2026-01-15T10:00:50.000000+00:00",
+      "definitionEnvironmentId": 13,
+      "demands": [],
+      "deployPhasesSnapshot": [
+        {
+          "deploymentInput": {
+            "agentSpecification": null,
+            "artifactsDownloadInput": {
+              "downloadInputs": []
+            },
+            "condition": "succeeded()",
+            "demands": [],
+            "enableAccessToken": false,
+            "jobCancelTimeoutInMinutes": 1,
+            "overrideInputs": {},
+            "parallelExecution": {
+              "parallelExecutionType": "none"
+            },
+            "queueId": 1,
+            "skipArtifactsDownload": false,
+            "timeoutInMinutes": 0
+          },
+          "name": "Run on agent",
+          "phaseType": "agentBasedDeployment",
+          "rank": 1,
+          "refName": null,
+          "workflowTasks": [
+            {
+              "alwaysRun": false,
+              "condition": "succeeded()",
+              "continueOnError": false,
+              "definitionType": null,
+              "enabled": true,
+              "environment": {},
+              "inputs": {
+                "AdditionalArguments": "",
+                "AppSettings": "",
+                "ConfigurationSettings": "",
+                "ConnectedServiceName": "000000a5-0000-4000-8000-0000000000a5",
+                "ConnectionType": "AzureRM",
+                "DeployToSlotOrASEFlag": "false",
+                "DeploymentType": "webDeploy",
+                "DockerImageTag": "$(Build.BuildId)",
+                "DockerNamespace": "",
+                "DockerRepository": "",
+                "ExcludeFilesFromAppDataFlag": "false",
+                "InlineScript": "",
+                "JSONFiles": "",
+                "Package": "$(System.DefaultWorkingDirectory)/_Example API CI/drop/Example.Api.zip",
+                "PublishProfilePassword": "",
+                "PublishProfilePath": "$(System.DefaultWorkingDirectory)/**/*.pubxml",
+                "RemoveAdditionalFilesFlag": "false",
+                "RenameFilesFlag": "true",
+                "ResourceGroupName": "",
+                "RuntimeStack": "",
+                "RuntimeStackFunction": "",
+                "ScriptPath": "",
+                "ScriptType": "",
+                "SetParametersFile": "",
+                "SlotName": "production",
+                "StartupCommand": "",
+                "TakeAppOfflineFlag": "false",
+                "UseWebDeploy": "true",
+                "VirtualApplication": "",
+                "WebAppKind": "webApp",
+                "WebAppName": "example-app-dev",
+                "WebConfigParameters": "",
+                "XmlTransformation": "false",
+                "XmlVariableSubstitution": "false"
+              },
+              "name": "Deploy Azure App Service: example-app-dev",
+              "overrideInputs": {},
+              "refName": "",
+              "retryCountOnTaskFailure": 0,
+              "taskId": "000000a6-0000-4000-8000-0000000000a6",
+              "timeoutInMinutes": 0,
+              "version": "4.*"
+            }
+          ]
+        }
+      ],
+      "deploySteps": [
+        {
+          "attempt": 1,
+          "deploymentId": 14,
+          "errorLog": null,
+          "hasStarted": true,
+          "id": 15,
+          "issues": [],
+          "job": null,
+          "lastModifiedBy": {
+            "descriptor": "redacted",
+            "directoryAlias": null,
+            "displayName": "redacted",
+            "id": "0000000d-0000-8888-8000-000000000000",
+            "imageUrl": null,
+            "inactive": null,
+            "isAadIdentity": null,
+            "isContainer": null,
+            "isDeletedInOrigin": null,
+            "profileUrl": null,
+            "uniqueName": "redacted",
+            "url": null
+          },
+          "lastModifiedOn": "2026-01-15T10:03:30.000000+00:00",
+          "operationStatus": "Approved",
+          "postDeploymentGates": null,
+          "preDeploymentGates": null,
+          "queuedOn": "2026-01-15T10:00:50.000000+00:00",
+          "reason": "automated",
+          "releaseDeployPhases": [
+            {
+              "deploymentJobs": [
+                {
+                  "job": {
+                    "agentName": "build-agent-1",
+                    "dateEnded": "2026-01-15T10:03:00.000000+00:00",
+                    "dateStarted": "2026-01-15T10:01:40.000000+00:00",
+                    "finishTime": "2026-01-15T10:03:00.000000+00:00",
+                    "id": 8,
+                    "issues": [],
+                    "lineCount": null,
+                    "logUrl": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/releases/202/environments/9/deployPhases/10/tasks/8/logs",
+                    "name": "Run on agent",
+                    "percentComplete": null,
+                    "rank": 1,
+                    "resultCode": null,
+                    "startTime": "2026-01-15T10:01:40.000000+00:00",
+                    "status": "succeeded",
+                    "task": null,
+                    "timelineRecordId": "000000a7-0000-4000-8000-0000000000a7"
+                  },
+                  "tasks": [
+                    {
+                      "agentName": "build-agent-1",
+                      "dateEnded": "2026-01-15T10:02:00.000000+00:00",
+                      "dateStarted": "2026-01-15T10:01:50.000000+00:00",
+                      "finishTime": "2026-01-15T10:02:00.000000+00:00",
+                      "id": 4,
+                      "issues": [],
+                      "lineCount": null,
+                      "logUrl": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/releases/202/environments/9/deployPhases/10/tasks/4/logs",
+                      "name": "Initialize job",
+                      "percentComplete": null,
+                      "rank": 1,
+                      "resultCode": null,
+                      "startTime": "2026-01-15T10:01:50.000000+00:00",
+                      "status": "succeeded",
+                      "task": null,
+                      "timelineRecordId": "000000a8-0000-4000-8000-0000000000a8"
+                    },
+                    {
+                      "agentName": "build-agent-1",
+                      "dateEnded": "2026-01-15T10:02:20.000000+00:00",
+                      "dateStarted": "2026-01-15T10:02:10.000000+00:00",
+                      "finishTime": "2026-01-15T10:02:20.000000+00:00",
+                      "id": 5,
+                      "issues": [],
+                      "lineCount": null,
+                      "logUrl": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/releases/202/environments/9/deployPhases/10/tasks/5/logs",
+                      "name": "Download artifact - _Example API CI - drop",
+                      "percentComplete": null,
+                      "rank": 2,
+                      "resultCode": null,
+                      "startTime": "2026-01-15T10:02:10.000000+00:00",
+                      "status": "succeeded",
+                      "task": {
+                        "id": "000000a9-0000-4000-8000-0000000000a9",
+                        "name": "DownloadBuildArtifacts",
+                        "version": "0.282.4"
+                      },
+                      "timelineRecordId": "000000aa-0000-4000-8000-0000000000aa"
+                    },
+                    {
+                      "agentName": "build-agent-1",
+                      "dateEnded": "2026-01-15T10:02:30.000000+00:00",
+                      "dateStarted": "2026-01-15T10:02:20.000000+00:00",
+                      "finishTime": "2026-01-15T10:02:30.000000+00:00",
+                      "id": 6,
+                      "issues": [],
+                      "lineCount": null,
+                      "logUrl": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/releases/202/environments/9/deployPhases/10/tasks/6/logs",
+                      "name": "Deploy Azure App Service: example-app-dev",
+                      "percentComplete": null,
+                      "rank": 3,
+                      "resultCode": null,
+                      "startTime": "2026-01-15T10:02:20.000000+00:00",
+                      "status": "succeeded",
+                      "task": {
+                        "id": "000000a6-0000-4000-8000-0000000000a6",
+                        "name": "AzureRmWebAppDeployment",
+                        "version": "4.282.4"
+                      },
+                      "timelineRecordId": "000000ab-0000-4000-8000-0000000000ab"
+                    },
+                    {
+                      "agentName": "build-agent-1",
+                      "dateEnded": "2026-01-15T10:02:50.000000+00:00",
+                      "dateStarted": "2026-01-15T10:02:40.000000+00:00",
+                      "finishTime": "2026-01-15T10:02:50.000000+00:00",
+                      "id": 7,
+                      "issues": [],
+                      "lineCount": null,
+                      "logUrl": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/releases/202/environments/9/deployPhases/10/tasks/7/logs",
+                      "name": "Finalize Job",
+                      "percentComplete": 100,
+                      "rank": 4,
+                      "resultCode": null,
+                      "startTime": "2026-01-15T10:02:40.000000+00:00",
+                      "status": "succeeded",
+                      "task": null,
+                      "timelineRecordId": "000000ac-0000-4000-8000-0000000000ac"
+                    }
+                  ]
+                }
+              ],
+              "errorLog": null,
+              "id": 10,
+              "manualInterventions": [],
+              "name": "Run on agent",
+              "phaseId": "10",
+              "phaseType": "agentBasedDeployment",
+              "rank": 1,
+              "runPlanId": "000000ad-0000-4000-8000-0000000000ad",
+              "startedOn": "2026-01-15T10:01:20.000000+00:00",
+              "status": "succeeded"
+            }
+          ],
+          "requestedBy": {
+            "descriptor": "redacted",
+            "directoryAlias": null,
+            "displayName": "redacted",
+            "id": "000000a3-0000-4000-8000-0000000000a3",
+            "imageUrl": "redacted",
+            "inactive": null,
+            "isAadIdentity": null,
+            "isContainer": null,
+            "isDeletedInOrigin": null,
+            "profileUrl": null,
+            "uniqueName": "redacted",
+            "url": "https://example.vssps.visualstudio.com/A00000000-0000-4000-8000-000000000000/_apis/Identities/000000a3-0000-4000-8000-0000000000a3"
+          },
+          "requestedFor": {
+            "descriptor": "redacted",
+            "directoryAlias": null,
+            "displayName": "redacted",
+            "id": "000000a3-0000-4000-8000-0000000000a3",
+            "imageUrl": "redacted",
+            "inactive": null,
+            "isAadIdentity": null,
+            "isContainer": null,
+            "isDeletedInOrigin": null,
+            "profileUrl": null,
+            "uniqueName": "redacted",
+            "url": "https://example.vssps.visualstudio.com/A00000000-0000-4000-8000-000000000000/_apis/Identities/000000a3-0000-4000-8000-0000000000a3"
+          },
+          "runPlanId": "00000000-0000-0000-0000-000000000000",
+          "status": "succeeded",
+          "tasks": []
+        }
+      ],
+      "environmentOptions": {
+        "autoLinkWorkItems": false,
+        "badgeEnabled": false,
+        "emailNotificationType": "OnlyOnFailure",
+        "emailRecipients": "release.environment.owner;release.creator",
+        "enableAccessToken": false,
+        "publishDeploymentStatus": true,
+        "pullRequestDeploymentEnabled": false,
+        "skipArtifactsDownload": false,
+        "timeoutInMinutes": 0
+      },
+      "id": 9,
+      "modifiedOn": "2026-01-15T10:03:20.000000+00:00",
+      "name": "Dev Environment",
+      "nextScheduledUtcTime": null,
+      "owner": {
+        "descriptor": "redacted",
+        "directoryAlias": null,
+        "displayName": "redacted",
+        "id": "000000ae-0000-4000-8000-0000000000ae",
+        "imageUrl": "redacted",
+        "inactive": null,
+        "isAadIdentity": null,
+        "isContainer": null,
+        "isDeletedInOrigin": null,
+        "profileUrl": null,
+        "uniqueName": "redacted",
+        "url": "https://example.vssps.visualstudio.com/A00000000-0000-4000-8000-000000000000/_apis/Identities/000000ae-0000-4000-8000-0000000000ae"
+      },
+      "postApprovalsSnapshot": {
+        "approvalOptions": {
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "executionOrder": "afterSuccessfulGates",
+          "releaseCreatorCanBeApprover": false,
+          "requiredApproverCount": null,
+          "timeoutInMinutes": 0
+        },
+        "approvals": [
+          {
+            "approver": null,
+            "id": 0,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "rank": 1
+          }
+        ]
+      },
+      "postDeployApprovals": [
+        {
+          "approvalType": "postDeploy",
+          "approvedBy": null,
+          "approver": null,
+          "attempt": 1,
+          "comments": "",
+          "createdOn": "2026-01-15T10:03:10.000000+00:00",
+          "history": null,
+          "id": 12,
+          "isAutomated": true,
+          "isNotificationOn": false,
+          "modifiedOn": "2026-01-15T10:03:20.000000+00:00",
+          "rank": 3,
+          "release": {
+            "id": 202,
+            "name": "Release-2",
+            "url": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/releases/202"
+          },
+          "releaseDefinition": {
+            "id": 8,
+            "name": "Example API CI",
+            "path": "\\",
+            "projectReference": null,
+            "url": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/definitions/8"
+          },
+          "releaseEnvironment": {
+            "id": 9,
+            "name": "Dev Environment",
+            "url": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/releases/202/environments/9"
+          },
+          "revision": 1,
+          "status": "approved",
+          "trialNumber": 1,
+          "url": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/approvals/12"
+        }
+      ],
+      "postDeploymentGatesSnapshot": {
+        "gates": [],
+        "gatesOptions": null,
+        "id": 0
+      },
+      "preApprovalsSnapshot": {
+        "approvalOptions": {
+          "autoTriggeredAndPreviousEnvironmentApprovedCanBeSkipped": false,
+          "enforceIdentityRevalidation": false,
+          "executionOrder": "beforeGates",
+          "releaseCreatorCanBeApprover": false,
+          "requiredApproverCount": null,
+          "timeoutInMinutes": 0
+        },
+        "approvals": [
+          {
+            "approver": null,
+            "id": 0,
+            "isAutomated": true,
+            "isNotificationOn": false,
+            "rank": 1
+          }
+        ]
+      },
+      "preDeployApprovals": [
+        {
+          "approvalType": "preDeploy",
+          "approvedBy": null,
+          "approver": null,
+          "attempt": 1,
+          "comments": "",
+          "createdOn": "2026-01-15T10:01:00.000000+00:00",
+          "history": null,
+          "id": 11,
+          "isAutomated": true,
+          "isNotificationOn": false,
+          "modifiedOn": "2026-01-15T10:01:10.000000+00:00",
+          "rank": 1,
+          "release": {
+            "id": 202,
+            "name": "Release-2",
+            "url": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/releases/202"
+          },
+          "releaseDefinition": {
+            "id": 8,
+            "name": "Example API CI",
+            "path": "\\",
+            "projectReference": null,
+            "url": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/definitions/8"
+          },
+          "releaseEnvironment": {
+            "id": 9,
+            "name": "Dev Environment",
+            "url": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/releases/202/environments/9"
+          },
+          "revision": 1,
+          "status": "approved",
+          "trialNumber": 1,
+          "url": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/approvals/11"
+        }
+      ],
+      "preDeploymentGatesSnapshot": {
+        "gates": [],
+        "gatesOptions": null,
+        "id": 0
+      },
+      "processParameters": {
+        "dataSourceBindings": null,
+        "inputs": null,
+        "sourceDefinitions": null
+      },
+      "queueId": null,
+      "rank": 1,
+      "release": {
+        "id": 202,
+        "name": "Release-2",
+        "url": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/releases/202"
+      },
+      "releaseCreatedBy": {
+        "descriptor": "redacted",
+        "directoryAlias": null,
+        "displayName": "redacted",
+        "id": "000000a3-0000-4000-8000-0000000000a3",
+        "imageUrl": "redacted",
+        "inactive": null,
+        "isAadIdentity": null,
+        "isContainer": null,
+        "isDeletedInOrigin": null,
+        "profileUrl": null,
+        "uniqueName": "redacted",
+        "url": "https://example.vssps.visualstudio.com/A00000000-0000-4000-8000-000000000000/_apis/Identities/000000a3-0000-4000-8000-0000000000a3"
+      },
+      "releaseDefinition": {
+        "id": 8,
+        "name": "Example API CI",
+        "path": "\\",
+        "projectReference": null,
+        "url": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/definitions/8"
+      },
+      "releaseDescription": null,
+      "releaseId": 202,
+      "scheduledDeploymentTime": null,
+      "schedules": [],
+      "status": "succeeded",
+      "timeToDeploy": 0.5,
+      "triggerReason": "ReleaseStarted",
+      "variableGroups": [],
+      "variables": {},
+      "workflowTasks": []
+    }
+  ],
+  "id": 202,
+  "keepForever": false,
+  "logsContainerUrl": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/releases/202/logs",
+  "modifiedBy": {
+    "descriptor": "redacted",
+    "directoryAlias": null,
+    "displayName": "redacted",
+    "id": "000000a3-0000-4000-8000-0000000000a3",
+    "imageUrl": "redacted",
+    "inactive": null,
+    "isAadIdentity": null,
+    "isContainer": null,
+    "isDeletedInOrigin": null,
+    "profileUrl": null,
+    "uniqueName": "redacted",
+    "url": "https://example.vssps.visualstudio.com/A00000000-0000-4000-8000-000000000000/_apis/Identities/000000a3-0000-4000-8000-0000000000a3"
+  },
+  "modifiedOn": "2026-01-15T10:00:40.000000+00:00",
+  "name": "Release-2",
+  "poolName": null,
+  "projectReference": {
+    "id": "000000a0-0000-4000-8000-0000000000a0",
+    "name": null
+  },
+  "properties": {},
+  "reason": "manual",
+  "releaseDefinition": {
+    "id": 8,
+    "name": "Example API CI",
+    "path": "\\",
+    "projectReference": null,
+    "url": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/definitions/8"
+  },
+  "releaseDefinitionRevision": 2,
+  "releaseNameFormat": "Release-$(rev:r)",
+  "status": "active",
+  "tags": [],
+  "triggeringArtifactAlias": null,
+  "url": "https://example-org.vsrm.visualstudio.com/000000a0-0000-4000-8000-0000000000a0/_apis/Release/releases/202",
+  "variableGroups": [],
+  "variables": {}
+}
