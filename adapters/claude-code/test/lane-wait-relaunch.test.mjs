@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, linkSync, renameSync, readFileSync, readdirSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
+import { existsSync, linkSync, mkdirSync, renameSync, readFileSync, readdirSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   script, fixture, fixtureJson, ENDING, NEW, OTHER, PANE, LABEL, LAUNCH, KICKOFF, buildCondition, baseWait, makeInstall, buildReply, ok, fail, world, mutations, logLines, waitFiles, pass, stamped,
@@ -190,12 +190,14 @@ test("loop mode logs a repeated refusal once; an invalid file is logged, never a
   assert.match(logLines(bad.install)[0], /invalid unknown field "launch"/);
 });
 
-test("waits still open are not logged", async () => {
+test("a wait still open is logged once as waiting and nothing runs", async () => {
   const env = makeInstall({ wait: baseWait({ condition: { kind: "time", notBefore: "2026-01-12T00:00:00Z" } }) });
   const w = world(env.ws);
-  await pass(env, w);
+  const watcher = createWatcher({ install: env.install, deps: w.deps, loop: true });
+  for (let i = 0; i < 3; i++) await watcher.checkOnce();
   assert.deepEqual(w.calls, []);
-  assert.deepEqual(logLines(env.install), []);
+  assert.equal(logLines(env.install).length, 1);
+  assert.match(logLines(env.install)[0], /c1\/t1 waiting not before 2026-01-12T00:00:00Z/);
   assert.match(w.lines[0], /c1\/t1 waiting not before 2026-01-12T00:00:00Z/);
 });
 
@@ -327,7 +329,63 @@ test("loop mode logs a flapping or varying az error once", async () => {
   });
   const watcher = createWatcher({ install: env.install, deps: w.deps, loop: true });
   for (let i = 0; i < 10; i++) await watcher.checkOnce();
-  assert.equal(logLines(env.install).length, 1);
+  const lines = logLines(env.install);
+  assert.equal(lines.filter((l) => / condition-error /.test(l)).length, 1, lines.join(" | "));
+  assert.equal(lines.filter((l) => / waiting /.test(l)).length, 1, lines.join(" | "));
+  assert.equal(lines.length, 2, lines.join(" | "));
+});
+
+test("the console prints waiting again after a condition error clears", async () => {
+  const env = makeInstall();
+  let n = 0;
+  const w = world(env.ws, { az: () => (++n === 2 ? fail("ERROR: transient\n") : ok(buildReply({ status: "inProgress", result: null }))) });
+  const watcher = createWatcher({ install: env.install, deps: w.deps, loop: true });
+  for (let i = 0; i < 3; i++) await watcher.checkOnce();
+  const kinds = w.lines.map((l) => l.split(" ")[2]);
+  assert.deepEqual(kinds, ["waiting", "condition-error", "waiting"], w.lines.join(" | "));
+  assert.equal(logLines(env.install).filter((l) => / waiting /.test(l)).length, 1);
+});
+
+test("a lane that took the kickoff and already ended its turn is logged as finished", async () => {
+  const env = makeInstall();
+  // herdr agent prompt --wait exits 0 (it saw the session work) and the session is idle again within the 60 s.
+  const w = world(env.ws, { hooks: { promptEndsIdle: true } });
+  await pass(env, w);
+  assert.equal(w.prompts.length, 1);
+  assert.match(w.prompts[0], /Wait over \(lane-wait watcher, /);
+  const log = logLines(env.install).join("\n");
+  assert.match(log, /kickoff finished \(the lane took the kickoff and ended its turn; status idle\)/);
+  assert.doesNotMatch(log, /NOT CONFIRMED/);
+});
+
+test("a wait removed or replaced during its condition read is not logged as waiting", async () => {
+  for (const change of ["remove", "replace"]) {
+    const env = makeInstall();
+    const w = world(env.ws, {
+      az: () => {
+        if (change === "remove") rmSync(join(env.runDir, "WAIT.json"));
+        else writeFileSync(join(env.runDir, "WAIT.json"), JSON.stringify(baseWait({ condition: buildCondition(102) })));
+        return ok(buildReply({ status: "inProgress", result: null }));
+      },
+    });
+    await pass(env, w);
+    assert.deepEqual(logLines(env.install), [], change);
+  }
+});
+
+test("in loop mode a waiting line the log could not take is written on a later pass", async () => {
+  const env = makeInstall();
+  const w = world(env.ws, { az: () => ok(buildReply({ status: "inProgress", result: null })) });
+  const log = join(env.install, "campaigns", "c1", "lane-wait.log");
+  mkdirSync(log); // a directory where the log file goes: the append fails
+  const watcher = createWatcher({ install: env.install, deps: w.deps, loop: true });
+  await watcher.checkOnce();
+  rmSync(log, { recursive: true });
+  await watcher.checkOnce();
+  await watcher.checkOnce();
+  const lines = logLines(env.install);
+  assert.equal(lines.length, 1, lines.join(" | "));
+  assert.match(lines[0], / waiting /);
 });
 
 test("one lane's slow az read does not hold up another lane's relaunch", { timeout: 10000 }, async () => {

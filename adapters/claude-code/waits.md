@@ -107,8 +107,9 @@ file that is a link or not a regular file, and a kickoff outside the run
 directory. It treats the wait as stale, and logs it, when RUN.md or the
 kickoff changed after `WAIT.json` was written, RUN.md's RESUME HERE does not
 name `endingSession`, or a `WAIT.done-*` record with the same content exists
-(the wait came back, from git for example). While the condition is not met, nothing happens. Once
-it is met, the watcher:
+(the wait came back, from git for example). While the condition is not met, the watcher
+logs `waiting` (once per wait file in a loop; on every pass of a hand-run `check`) and
+does nothing else. Once it is met, the watcher:
 
 1. checks the pane: labelled `lane-<target> (<pane>)`, holding either a shell
    prompt in the workspace or the ending session itself, idle or done. A
@@ -123,7 +124,12 @@ it is met, the watcher:
    `launched`, or, if the launch failed, puts it back as `WAIT.json` (not
    retried by that watcher until the file changes);
 5. renames the new session, sends the kickoff, and logs `kickoff` with what it
-   saw (`working` when the lane took it).
+   saw: `working` when the lane took it and is still on it, `finished` when the
+   lane took it and already ended its turn (a short kickoff). Both rest on
+   herdr's `--wait`, which does not track turns: if someone else sends the new
+   session a prompt in the moment between the watcher's status read and its
+   kickoff, the turn herdr saw may be theirs. Do not prompt a lane's pane
+   while the watcher is relaunching it.
 
 Lines go to `<install>/campaigns/<campaign>/lane-wait.log`. The kickoff the new
 session receives is `<your kickoff text>`, then

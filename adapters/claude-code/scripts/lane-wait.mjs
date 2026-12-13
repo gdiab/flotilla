@@ -506,7 +506,13 @@ async function agentNow(pane, deps) {
 }
 
 // herdr-relaunch.md §3-§4: name the new session, send the kickoff, read its status back.
-// "working" means the lane took the kickoff; anything else is the controller's to handle.
+// "working" means the lane took the kickoff; so does "finished", where the prompt call succeeded and
+// the same new session already ended its turn (a short kickoff). The kickoff is only sent to an idle or
+// done session, and from those states herdr 0.9.1's `agent prompt --wait` exits 0 only after it has
+// observed working or blocked (otherwise agent_prompt_stalled; see `herdr agent prompt --help`), so
+// exit 0 is herdr's own evidence that the session took the prompt. Known limit (waits.md): a prompt
+// someone else sends the new session between the status read and this call can be the turn herdr saw,
+// for `working` and `finished` alike. Anything else is the controller's.
 /** @param {Wait} wait @param {string} session @param {string} text @param {Deps} deps */
 async function sendKickoff(wait, session, text, deps) {
   const renames = [
@@ -524,6 +530,9 @@ async function sendKickoff(wait, session, text, deps) {
   const after = await agentNow(wait.pane, deps);
   if ((problem === null || problem === "timeout") && after.status === "working") return `working${renamed}`;
   if (after.status === "blocked") return `blocked (a permission prompt in the new session)${renamed}`;
+  if (problem === null && after.session === session && ["idle", "done"].includes(after.status)) {
+    return `finished (the lane took the kickoff and ended its turn; status ${after.status})${renamed}`;
+  }
   return `NOT CONFIRMED (${problem ? `${problem}; ` : ""}status ${show(after.status).replace(/"/g, "")})${renamed}`;
 }
 
@@ -570,19 +579,22 @@ export function createWatcher({ install, deps, loop = false }) {
    * Print a line for this run, and append it to the campaign log when `log` is set. `key`
    * groups messages that count as one event (an az error is one event whatever its text).
    * @param {Run} run @param {string} kind @param {string} message
-   * @param {{ log?: boolean, slot?: string, key?: string, digest?: string }} [opts]
+   * `logSlot` dedupes the log apart from `slot`, which also tracks what the console last printed.
+   * @param {{ log?: boolean, slot?: string, logSlot?: string, key?: string, digest?: string }} [opts]
    */
-  function report(run, kind, message, { log = false, slot = "wait", key = message, digest = "" } = {}) {
+  function report(run, kind, message, { log = false, slot = "wait", logSlot = slot, key = message, digest = "" } = {}) {
     const line = oneLine(`${deps.now().toISOString()} ${runName(run)} ${kind} ${message}`);
     const id = `${run.runDir}|${slot}`;
+    const logId = `${run.runDir}|${logSlot}`;
     if (!loop || printed.get(id) !== `${kind} ${message}`) {
       printed.set(id, `${kind} ${message}`);
       deps.print(line);
     }
-    if (!log || (loop && logged.get(id) === `${digest} ${kind} ${key}`)) return;
-    logged.set(id, `${digest} ${kind} ${key}`);
+    if (!log || (loop && logged.get(logId) === `${digest} ${kind} ${key}`)) return;
     try {
       appendLine(join(install, "campaigns", run.campaign, LOG_FILE), line);
+      // Only a line that reached the log counts as logged, so a failed append is retried next pass.
+      logged.set(logId, `${digest} ${kind} ${key}`);
     } catch (e) {
       deps.print(`${line} [${LOG_FILE} not written: ${/** @type {Error} */ (e).message}]`);
     }
@@ -605,8 +617,10 @@ export function createWatcher({ install, deps, loop = false }) {
     const read = readRegular(join(run.runDir, WAIT_FILE), WAIT_MAX_BYTES);
     if (!read.ok) {
       if (!read.missing) return report(run, "invalid", `${WAIT_FILE} ${read.reason}`, { log: true });
-      printed.delete(`${run.runDir}|wait`);
-      logged.delete(`${run.runDir}|wait`);
+      for (const slot of ["wait", "waiting"]) {
+        printed.delete(`${run.runDir}|${slot}`);
+        logged.delete(`${run.runDir}|${slot}`);
+      }
       return;
     }
     const text = read.text;
@@ -634,7 +648,15 @@ export function createWatcher({ install, deps, loop = false }) {
     }
     const cond = await conditionState(wait.condition, deps);
     if (cond.state === "error") return report(run, "condition-error", cond.error, { log: true, key: "", digest });
-    if (cond.state === "open") return report(run, "waiting", cond.detail);
+    // Logged once per wait file in a loop, so the log shows a registered wait before it ends. Its own
+    // log slot keeps it from resetting the once-only logging of errors and refusals for the same wait;
+    // the console still prints each change of state.
+    if (cond.state === "open") {
+      // The condition read can take seconds; announce only a wait that is still the registered one.
+      const again = readRegular(join(run.runDir, WAIT_FILE), WAIT_MAX_BYTES);
+      if (!again.ok || createHash("sha256").update(again.text).digest("hex").slice(0, 16) !== digest) return;
+      return report(run, "waiting", cond.detail, { log: true, logSlot: "waiting", key: "", digest });
+    }
     const outcome = cond.outcome;
     await inPaneTurn(realInstall, wait.pane, () => claimAndAct(run, { wait, text, digest, kickoffText: kickoff.text, outcome }));
   }

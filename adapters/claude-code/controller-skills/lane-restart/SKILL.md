@@ -54,7 +54,11 @@ session. Read the log at each coordination step:
 - `launched`: the old and new session ids and the done record; a `kickoff` line
   for the same session follows. Update the hand-off as in §6.2, and commit the
   fleet files at the next restart (§2): the watcher does not commit.
-- `kickoff working`: the lane took the kickoff; nothing to do. A `blocked` lane
+- `waiting`: a lane registered a wait and the condition is not met yet;
+  nothing to do. In a loop it appears once per wait file; each hand-run `check`
+  pass adds one.
+- `kickoff working` or `kickoff finished`: the lane took the kickoff (`finished`:
+  it has already ended its turn); nothing to do. A `blocked` lane
   is at a permission prompt, the human's to answer: report it to them above
   routine status (§6.1). Any other `kickoff` line (`NOT SENT`, `NOT CONFIRMED`),
   or a `launched` line with no `kickoff` line after it, means the kickoff may or
@@ -66,7 +70,9 @@ session. Read the log at each coordination step:
   3. The new session's transcript has no kickoff, from the watcher or from an
      earlier recovery: `grep -c "Wait over (" <session transcripts>/<new session id>.jsonl`
      prints 0, with the transcript present (the id is in the `launched` line).
-     Above 0: the lane has it, send nothing. No transcript, or anything
+     Above 0: the lane has it, send nothing. The number counts lines, not
+     deliveries: each delivery appears as about three (the typed prompt, its copy
+     in the API request, the lane quoting it). No transcript, or anything
      unclear: send nothing and put it to the human.
   4. Send per §5: the lane's kickoff file, then the line the watcher would have
      added, with the outcome and record copied from the `launched` line:

@@ -123,7 +123,10 @@ test("ctrl+c during a pass does not kill the pass's az read", { timeout: 20000 }
   process.kill(-child.pid, "SIGINT"); // what the terminal sends on ctrl+c
   const code = await new Promise((resolve) => child.once("close", (c) => resolve(c)));
   assert.equal(code, 0, out);
-  assert.deepEqual(logLines(env.install), [], out);
+  // The pass finished its az read: its only log line is the wait still open.
+  const lines = logLines(env.install);
+  assert.equal(lines.length, 1, out);
+  assert.match(lines[0], /waiting build 101 inProgress/);
   assert.match(out, /waiting build 101 inProgress/);
 });
 

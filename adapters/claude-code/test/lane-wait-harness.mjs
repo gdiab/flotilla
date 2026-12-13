@@ -116,7 +116,8 @@ export function world(ws, {
         } else {
           if (hooks.prompt) return hooks.prompt(args[3]);
           prompts.push(args[3]);
-          pane.status = "working";
+          // A lane takes the prompt and is working; `promptEndsIdle` is one that already finished its turn.
+          pane.status = hooks.promptEndsIdle ? "idle" : "working";
         }
         return ok("");
       }
